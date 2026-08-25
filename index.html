@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>戸田市は、子育てに向いている？</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- D3.js -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+
+<body>
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <header class="hero">
+
+        <div class="hero-small">
+            TODA CITY × DATA VISUALIZATION
+        </div>
+
+        <h1>
+            戸田市は、<br>
+            <span>子育てに向いている？</span>
+        </h1>
+
+        <p>
+            埼玉県63市区町村のデータから、<br>
+            戸田市の「子育て環境」を見てみる。
+        </p>
+
+        <div class="scroll">
+            SCROLL ↓
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- =========================
+             SECTION 1
+        ========================== -->
+
+        <section class="section">
+
+            <div class="section-title">
+
+                <span>01</span>
+
+                <h2>
+                    戸田市には<br>
+                    子どもが多い？
+                </h2>
+
+                <p>
+                    まずは、15歳未満人口が<br>
+                    総人口に占める割合を比べてみます。
+                </p>
+
+            </div>
+
+
+            <div class="card chart-card">
+
+                <div class="chart-header">
+
+                    <div>
+                        <p class="eyebrow">
+                            CHILDREN RATIO
+                        </p>
+
+                        <h3>
+                            15歳未満人口の割合
+                        </h3>
+                    </div>
+
+                    <div class="toda-value">
+                        <span>戸田市</span>
+                        <strong id="todaRatio">--</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- チャート -->
+                <div id="beeswarm"></div>
+
+
+                <div class="axis-label">
+                    少ない
+                    <span>15歳未満人口の割合</span>
+                    多い
+                </div>
+
+
+                <div class="hint">
+                    ● にカーソルを合わせると市区町村名が表示されます
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SECTION 2
+        ========================== -->
+
+        <section class="section">
+
+            <div class="section-title">
+
+                <span>02</span>
+
+                <h2>
+                    戸田市には<br>
+                    どんな世代が住んでいる？
+                </h2>
+
+                <p>
+                    戸田市の人口構成を、年齢層ごとに見てみます。
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="population-summary">
+
+                    <div class="population-item child">
+                        <span>0〜14歳</span>
+                        <strong id="childPopulation">--</strong>
+                        <small>人</small>
+                    </div>
+
+                    <div class="population-item working">
+                        <span>15〜64歳</span>
+                        <strong id="workingPopulation">--</strong>
+                        <small>人</small>
+                    </div>
+
+                    <div class="population-item elderly">
+                        <span>65歳以上</span>
+                        <strong id="elderlyPopulation">--</strong>
+                        <small>人</small>
+                    </div>
+
+                </div>
+
+
+                <div id="populationChart"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SECTION 3
+        ========================== -->
+
+        <section class="section">
+
+            <div class="section-title">
+
+                <span>03</span>
+
+                <h2>
+                    子どもが多いなら、<br>
+                    学校はどうなっている？
+                </h2>
+
+                <p>
+                    学校数だけでなく、児童数との関係から<br>
+                    戸田市の教育環境を見てみます。
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="chart-header">
+
+                    <div>
+                        <p class="eyebrow">
+                            SCHOOL ENVIRONMENT
+                        </p>
+
+                        <h3>
+                            子どもの割合 × 1校あたりの児童数
+                        </h3>
+                    </div>
+
+                </div>
+
+                <div id="schoolScatter"></div>
+
+                <div class="hint">
+                    戸田市はオレンジ色で表示しています
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SECTION 4
+        ========================== -->
+
+     <div class="education-section">
+
+    <!-- 施設数 -->
+    <div class="education-row">
+
+        <div class="stat-card">
+            <span>幼稚園</span>
+            <strong id="kindergartens">--</strong>
+            <small>園</small>
+        </div>
+
+        <div class="stat-card">
+            <span>小学校</span>
+            <strong id="elementarySchools">--</strong>
+            <small>校</small>
+        </div>
+
+        <div class="stat-card">
+            <span>中学校</span>
+            <strong id="juniorSchools">--</strong>
+            <small>校</small>
+        </div>
+
+    </div>
+
+    <!-- 在籍・在園者数 -->
+    <div class="education-row">
+
+        <div class="stat-card">
+            <span>幼稚園児</span>
+            <strong id="kindergartenStudents">--</strong>
+            <small>人</small>
+        </div>
+
+        <div class="stat-card">
+            <span>小学生</span>
+            <strong id="elementaryStudents">--</strong>
+            <small>人</small>
+        </div>
+
+        <div class="stat-card">
+            <span>中学生</span>
+            <strong id="juniorStudents">--</strong>
+            <small>人</small>
+        </div>
+
+    </div>
+
+    <!-- 保育所 -->
+    <div class="education-row">
+
+        <div class="stat-card nursery-card">
+            <span>保育所等</span>
+            <strong id="nurseries">--</strong>
+            <small>施設</small>
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- =========================
+             CONCLUSION
+        ========================== -->
+
+        <section class="conclusion">
+
+            <p class="eyebrow">
+                CONCLUSION
+            </p>
+
+            <h2>
+                戸田市は、<br>
+                <span>子育てに向いている？</span>
+            </h2>
+
+            <p class="conclusion-text">
+                データを通して見ると、<br>
+                戸田市にはどのような特徴があるのでしょうか。
+            </p>
+
+            <div class="conclusion-box">
+
+                <p>
+                    この結論は、データを分析した結果から<br>
+                    あなた自身の言葉で書き換えてください。
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            DATA SOURCE
+        </p>
+
+        <span>
+            SSDSE-A-2026
+        </span>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
